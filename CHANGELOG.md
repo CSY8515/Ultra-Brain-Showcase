@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.9 — 2026-12-01
+
+Three consecutive successful Windows CI runs at the close of Part 1, on commit `ea06bf5` of the private main repository (tag `part1-final`; the version label 1.13.0 did not change), whose base is commit `1dca8a0`. The judgments, audits and run figures are in the private specification repository at commit `b43e36b`.
+
+- `RELEASE_NOTES_v1.2.9.md`: English, with a Korean summary.
+  - The runs: 46642471764, 46645596150 and 46649636346, all success, all with the long soak (300-second engine soak and joint sub-module soak). Before them, run 46610563059 on `1dca8a0` failed on three defects in steps that had not run on CI since mid-November, and run 46634134837 on `3ccf9d5` was cut by the board job's 15-minute limit.
+  - Fixed: the spinal integration check sees all seven layers again (the session process reports its routes and the controller counts them again), the live-fire step's working folders and exit condition, and the board job's limit (30 minutes only with the long soak; every other run keeps 15).
+  - Judgments (Opus / Sonnet / Fable, blocking / major / minor): the defect fixes reached 0 / 0 in round 2 for all three models, with a round 3 read by Opus alone; the time limit reached 0 / 0 in round 2. The guard kernel's re-examination had no whole-change signal and 0 strikes. The author is Claude Opus 5.5, so the Opus judgments are not independent of it.
+  - Measured in the three runs: kill switch p90 742,300 / 969,700 / 743,800 ns (budget 1,000,000), wire upper median 22,500 / 36,000 / 28,700 ns (under the 38,000 ns budget in all three runs, measured on the helper's own path; whether that is the product's path is not run), joint soak 3 of 3, job memory 3 of 3, seven of seven layers 3 of 3.
+  - Not met: none of the carried items closed (kill-switch item not run, owner-path wire and the smallest program's memory headroom carried, the second reduction refuted, wire identity not run). A successful run means every step succeeded, not that these items are met.
+  - Local: full regression PASS 6,792 / FAIL 39 / ERROR 40 / SKIP 17 with 0 new failures; native test directory 1,219 run with one failure in an unchanged memory test that passed 5 of 5 alone.
+  - Release gates: leak scan 0, private cross-match 0, wording check 0, SHA-256 list 5 of 5; a separate reader model read earlier versions and its findings were applied (it did not approve this version).
+- `evidence/13-2026-12-01-part1-final-ci.json`: the figures, machine readable.
+- `SHA256SUMS_v1.2.9.txt`: the SHA-256 of the five files of this release (release notes, evidence JSON, README, CHANGELOG, VERSION); the list does not contain its own hash.
+- `README.md`: section #13; the repository table names the commits and the tag of this release.
+- Not run: the project's own programs on the development PC (Smart App Control), a YAML parse of the workflow, the specification's round protocol for judged runs, production data, long-duration operation.
+- No source code of the private repositories is published. Nothing here is a certification, and the judgments are by AI models, not by people or an outside organisation.
+
 ## v1.2.8 — 2026-11-28
 
 The final Part 1 refactor, judged step by step by three AI models. Measured on commit `1dca8a0` of the private main repository, whose base is commit `8262adb`. The design record is in the private specification repository at commit `cae009c` (written before the main repository was changed) and the measurements at commit `9048770`.
